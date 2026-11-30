@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shader Art Gallery</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef1f4;
+      --text: #1d2430;
+      --muted: #5b6676;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12161d;
+        --text: #e6eaf0;
+        --muted: #9aa5b5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+    main { text-align: center; max-width: 34rem; }
+    .sphere {
+      width: 7rem;
+      height: 7rem;
+      margin: 0 auto 2.5rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #9db8ff 22%, #3b5bdb 58%, #101846 100%);
+      box-shadow: 0 1.6rem 1.4rem -1rem rgba(16, 24, 70, 0.55);
+    }
+    h1 { margin: 0 0 0.75rem; font-size: 2.25rem; font-weight: normal; letter-spacing: 0.01em; }
+    p { margin: 0 0 0.5rem; }
+    .note { color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="sphere" role="img" aria-label="A shaded sphere"></div>
+    <h1>Shader Art Gallery</h1>
+    <p>One 3D model, shown in many shading styles. The gallery is still being built.</p>
+    <p class="note">CSSD 315 Computer Graphics, GCTU</p>
+  </main>
+</body>
+</html>
