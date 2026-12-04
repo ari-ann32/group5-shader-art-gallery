@@ -4,9 +4,8 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }`;
 const solidFS = `
-uniform vec3 uBase;
 void main() {
-  gl_FragColor = vec4(uBase, 1.0);
+  gl_FragColor = vec4(1.0);
 }`;
 
 // ===== SCENE =====
@@ -21,7 +20,6 @@ document.body.appendChild(renderer.domElement);
 // ===== MODEL =====
 const geometry = new THREE.TorusKnotGeometry(1, 0.35, 128, 32);
 const material = new THREE.ShaderMaterial({
-  uniforms: { uBase: { value: new THREE.Color(0xd9a441) } },
   vertexShader: solidVS,
   fragmentShader: solidFS,
 });
