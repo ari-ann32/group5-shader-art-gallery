@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shader Details — Shader Art Gallery</title>
+    <meta name="description" content="Live GLSL shader study inspection, mathematical formulation, and source code." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="gallery-header">
+        <div class="header-title-group">
+          <div class="breadcrumb-row">
+            <a id="back-gallery-link" href="../index.html" class="back-link text-label-md">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+              <span>Back to Gallery</span>
+            </a>
+            <span class="placard-desc" aria-hidden="true">/</span>
+            <span id="study-kicker" class="text-mono-sm placard-desc">Study 01 · Classic Illumination</span>
+          </div>
+          <h1 id="detail-title" class="text-display">Flat Shading</h1>
+          <p id="detail-summary" class="text-body-md header-subtitle">
+            Reveals the underlying triangle tessellation of the procedural teapot by reconstructing constant per-face normals in the fragment shader.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button id="prev-study-btn" type="button" class="pill-btn">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_left</span>
+            <span class="text-label-md">Previous</span>
+          </button>
+          <button id="next-study-btn" type="button" class="pill-btn">
+            <span class="text-label-md">Next</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+          </button>
+          <a id="compare-study-link" href="./compare.html?shaderA=0&shaderB=2" class="pill-btn pill-btn-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">compare</span>
+            <span class="text-label-md">Compare Study</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="workspace-main">
+        <div class="viewport-container">
+          <canvas id="shader-canvas" class="shader-canvas" aria-label="Live interactive 3D shader study preview"></canvas>
+
+          <div id="webgl-fallback" class="webgl-fallback hidden">
+            <span class="material-symbols-outlined text-display" aria-hidden="true">view_in_ar</span>
+            <h2 class="text-headline-md">WebGL Viewport Unavailable</h2>
+            <p class="text-body-sm placard-desc">
+              WebGL rendering is unavailable in this browser context. You can inspect the GLSL source code below.
+            </p>
+          </div>
+
+          <div class="camera-hud">
+            <span role="status" aria-live="polite" class="fps-badge tabular-nums">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="fps-readout" class="text-mono-md">60 FPS</span>
+            </span>
+
+            <span class="hud-divider" aria-hidden="true"></span>
+
+            <div class="zoom-group" role="group" aria-label="Camera zoom controls">
+              <button id="zoom-out-btn" type="button" aria-label="Zoom out camera" class="icon-btn">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">remove</span>
+              </button>
+              <span id="zoom-readout" class="zoom-readout text-mono-md tabular-nums">1.00×</span>
+              <button id="zoom-in-btn" type="button" aria-label="Zoom in camera" class="icon-btn">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+              </button>
+              <button id="zoom-reset-btn" type="button" aria-label="Reset camera zoom and rotation" class="icon-btn icon-btn-muted">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">center_focus_strong</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="camera-placard placard-left">
+            <div class="placard-header">
+              <h2 id="placard-title" class="text-headline-md">Flat Shading</h2>
+            </div>
+            <p id="placard-desc" class="text-body-sm placard-desc">
+              Faceted per-polygon lighting · Drag to orbit, scroll to zoom
+            </p>
+          </div>
+        </div>
+
+        <aside aria-label="Shader customization panel" class="params-panel">
+          <div class="params-top">
+            <header class="params-header">
+              <div>
+                <h2 class="text-headline-md">Parameters</h2>
+                <p class="text-body-sm placard-desc">Live shader uniforms</p>
+              </div>
+              <button id="params-reset-btn" type="button" class="params-reset-btn">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">restart_alt</span>
+                <span class="text-label-md">Reset</span>
+              </button>
+            </header>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="param-speed" class="text-label-md">Animation Speed</label>
+                <span id="param-speed-val" class="text-mono-sm control-value tabular-nums">1.00×</span>
+              </div>
+              <input id="param-speed" type="range" min="0" max="2.5" step="0.05" value="1" class="range-input" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="param-scale" class="text-label-md">Pattern Scale</label>
+                <span id="param-scale-val" class="text-mono-sm control-value tabular-nums">1.00×</span>
+              </div>
+              <input id="param-scale" type="range" min="0.4" max="2.5" step="0.05" value="1" class="range-input" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="param-hue" class="text-label-md">Color Shift</label>
+                <span id="param-hue-val" class="text-mono-sm control-value tabular-nums">0°</span>
+              </div>
+              <input id="param-hue" type="range" min="-180" max="180" step="5" value="0" class="range-input" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="param-gloss" class="text-label-md">Surface Gloss</label>
+                <span id="param-gloss-val" class="text-mono-sm control-value tabular-nums">35%</span>
+              </div>
+              <input id="param-gloss" type="range" min="0" max="1" step="0.05" value="0.35" class="range-input" />
+            </div>
+          </div>
+
+          <div class="orbit-footer">
+            <div class="orbit-text">
+              <span class="text-label-md">Auto-Orbit Model</span>
+              <span class="text-body-sm orbit-subtext">Gentle turntable spin</span>
+            </div>
+            <button id="orbit-toggle-btn" type="button" role="switch" aria-checked="true" class="orbit-switch">
+              <span id="orbit-toggle-label" class="text-mono-sm">ON</span>
+            </button>
+          </div>
+        </aside>
+      </main>
+
+      <section class="details-grid">
+        <article class="surface-card details-notes-col">
+          <header class="surface-card-header">
+            <div>
+              <h2 class="text-headline-md">Technical Breakdown</h2>
+              <p class="text-body-sm placard-desc">Pipeline &amp; mathematical formulation</p>
+            </div>
+          </header>
+
+          <p id="detail-math-notes" class="text-body-md"></p>
+
+          <dl class="meta-list">
+            <div class="meta-row">
+              <dt class="text-label-md placard-desc">Pipeline Stage</dt>
+              <dd id="detail-stage" class="text-mono-sm">Fragment Shader</dd>
+            </div>
+            <div class="meta-row">
+              <dt class="text-label-md placard-desc">Technique</dt>
+              <dd id="detail-complexity" class="text-mono-sm">4-octave iterative domain warp</dd>
+            </div>
+            <div class="meta-row">
+              <dt class="text-label-md placard-desc">Lighting Rig</dt>
+              <dd class="text-mono-sm">3-point Blinn-Phong + Rim</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="surface-card details-code-col">
+          <header class="surface-card-header">
+            <div role="group" aria-label="GLSL shader stage" class="segmented-group">
+              <button id="tab-fragment-btn" type="button" aria-pressed="true" class="segmented-btn text-label-md is-active">
+                Fragment Shader
+              </button>
+              <button id="tab-vertex-btn" type="button" aria-pressed="false" class="segmented-btn text-label-md">
+                Vertex Shader
+              </button>
+            </div>
+
+            <button id="copy-glsl-btn" type="button" class="params-reset-btn">
+              <span id="copy-glsl-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+              <span id="copy-glsl-label" class="text-label-md">Copy GLSL</span>
+            </button>
+          </header>
+
+          <pre class="code-block"><code id="glsl-code-output"></code></pre>
+        </article>
+      </section>
+    </div>
+
+    <script type="module" src="../js/details.js"></script>
+  </body>
+</html>
