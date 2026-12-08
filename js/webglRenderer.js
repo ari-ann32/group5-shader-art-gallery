@@ -104,6 +104,7 @@ export function createShaderViewport({
       uScale: gl.getUniformLocation(prog, 'u_scale'),
       uHueShift: gl.getUniformLocation(prog, 'u_hueShift'),
       uGloss: gl.getUniformLocation(prog, 'u_gloss'),
+      // Add new custom uniform locations here if a shader introduces new uniforms.
     };
     programCache[index] = entry;
     return entry;
@@ -241,6 +242,7 @@ export function createShaderViewport({
     gl.uniform1f(entry.uScale, state.params.scale);
     gl.uniform1f(entry.uHueShift, (state.params.hueDeg * Math.PI) / 180.0);
     gl.uniform1f(entry.uGloss, state.params.gloss);
+    // Bind any new custom uniforms here.
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
     gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);

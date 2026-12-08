@@ -1,3 +1,4 @@
+// Shared fallback vertex shader used when a shader object omits `vertex`.
 export const DEFAULT_VERTEX_SRC = `attribute vec3 a_position;
 attribute vec3 a_normal;
 attribute vec2 a_uv;
@@ -18,6 +19,7 @@ void main() {
   gl_Position = u_projection * u_view * worldPos;
 }`;
 
+// Shared GLSL lighting helpers (shiftHue, applyStudioLighting) for shader modules.
 export const LIGHTING_GLSL = `vec3 shiftHue(vec3 col, float angleRad) {
   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
   float cosAngle = cos(angleRad);
