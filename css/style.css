@@ -700,6 +700,42 @@ a {
   align-items: stretch;
 }
 
+/* Parameters Dropdown Menu */
+.params-dropdown {
+  position: relative;
+}
+
+.params-dropdown .pill-btn[aria-expanded="true"] {
+  background-color: var(--light-primary);
+  color: var(--light-on-primary);
+  border-color: var(--light-primary);
+}
+
+.params-chevron {
+  transition: transform var(--duration-state-change) var(--ease-state-change);
+}
+
+.params-dropdown .pill-btn[aria-expanded="true"] .params-chevron {
+  transform: rotate(180deg);
+}
+
+.params-dropdown-menu {
+  position: absolute;
+  top: calc(100% + var(--gutter-sm));
+  right: 0;
+  width: 20rem;
+  max-width: calc(100vw - 2rem);
+  z-index: 30;
+  box-shadow: 0 12px 32px rgba(38, 24, 20, 0.14);
+}
+
+@media (max-width: 639px) {
+  .params-dropdown-menu {
+    left: 0;
+    right: auto;
+  }
+}
+
 @media (min-width: 1024px) {
   .workspace-main > .dock-section {
     grid-column: span 3 / span 3;
@@ -708,30 +744,6 @@ a {
   .workspace-main .shader-dock {
     grid-template-columns: 1fr;
     flex: 1 1 auto;
-  }
-
-  .app-shell > .params-panel .params-top {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gutter-md);
-    align-items: end;
-  }
-
-  .app-shell > .params-panel .params-header {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .app-shell > .params-panel .params-top {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gutter-md);
-    align-items: end;
-  }
-
-  .app-shell > .params-panel .params-header {
-    grid-column: 1 / -1;
   }
 }
 

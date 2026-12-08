@@ -88,5 +88,34 @@ export function bindParametersPanel(viewport) {
     orbitToggleBtn.classList.toggle('is-off', !autoOrbit);
   });
 
+  const paramsDropdown = document.getElementById('params-dropdown');
+  const paramsMenuBtn = document.getElementById('params-menu-btn');
+  const paramsMenuPanel = document.getElementById('params-menu-panel');
+
+  if (paramsDropdown && paramsMenuBtn && paramsMenuPanel) {
+    const setOpen = (open) => {
+      paramsMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      paramsMenuPanel.classList.toggle('hidden', !open);
+    };
+
+    paramsMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = paramsMenuBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!paramsDropdown.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+  }
+
   syncUI();
 }

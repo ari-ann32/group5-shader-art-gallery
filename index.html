@@ -42,6 +42,82 @@
             <span class="text-label-md">Compare View</span>
           </a>
 
+          <div id="params-dropdown" class="params-dropdown">
+            <button
+              id="params-menu-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="params-menu-panel"
+              aria-haspopup="true"
+              class="pill-btn"
+            >
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+              <span class="text-label-md">Parameters</span>
+              <span class="material-symbols-outlined text-label-lg params-chevron" aria-hidden="true">expand_more</span>
+            </button>
+
+            <aside
+              id="params-menu-panel"
+              aria-label="Shader customization panel"
+              class="params-panel params-dropdown-menu hidden"
+            >
+              <div class="params-top">
+                <header class="params-header">
+                  <div>
+                    <h2 class="text-headline-md">Parameters</h2>
+                    <p class="text-body-sm placard-desc">Live shader uniforms</p>
+                  </div>
+                  <button id="params-reset-btn" type="button" class="params-reset-btn">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">restart_alt</span>
+                    <span class="text-label-md">Reset</span>
+                  </button>
+                </header>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="param-speed" class="text-label-md">Animation Speed</label>
+                    <span id="param-speed-val" class="text-mono-sm control-value tabular-nums">1.00×</span>
+                  </div>
+                  <input id="param-speed" type="range" min="0" max="2.5" step="0.05" value="1" class="range-input" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="param-scale" class="text-label-md">Pattern Scale</label>
+                    <span id="param-scale-val" class="text-mono-sm control-value tabular-nums">1.00×</span>
+                  </div>
+                  <input id="param-scale" type="range" min="0.4" max="2.5" step="0.05" value="1" class="range-input" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="param-hue" class="text-label-md">Color Shift</label>
+                    <span id="param-hue-val" class="text-mono-sm control-value tabular-nums">0°</span>
+                  </div>
+                  <input id="param-hue" type="range" min="-180" max="180" step="5" value="0" class="range-input" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="param-gloss" class="text-label-md">Surface Gloss</label>
+                    <span id="param-gloss-val" class="text-mono-sm control-value tabular-nums">35%</span>
+                  </div>
+                  <input id="param-gloss" type="range" min="0" max="1" step="0.05" value="0.35" class="range-input" />
+                </div>
+              </div>
+
+              <div class="orbit-footer">
+                <div class="orbit-text">
+                  <span class="text-label-md">Auto-Orbit Model</span>
+                  <span class="text-body-sm orbit-subtext">Gentle turntable spin</span>
+                </div>
+                <button id="orbit-toggle-btn" type="button" role="switch" aria-checked="true" class="orbit-switch">
+                  <span id="orbit-toggle-label" class="text-mono-sm">ON</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+
           <span role="status" class="live-badge tabular-nums">
             <span class="status-dot" aria-hidden="true"></span>
             <span class="text-mono-sm">3D WEBGL CAMERA · LIVE</span>
@@ -134,64 +210,6 @@
           <div id="shader-dock" class="shader-dock"></div>
         </section>
       </main>
-
-      <!-- Shader Customization Panel (swapped below main) -->
-      <aside aria-label="Shader customization panel" class="params-panel">
-        <div class="params-top">
-          <header class="params-header">
-            <div>
-              <h2 class="text-headline-md">Parameters</h2>
-              <p class="text-body-sm placard-desc">Live shader uniforms</p>
-            </div>
-            <button id="params-reset-btn" type="button" class="params-reset-btn">
-              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">restart_alt</span>
-              <span class="text-label-md">Reset</span>
-            </button>
-          </header>
-
-          <div class="control-group">
-            <div class="control-label-row">
-              <label for="param-speed" class="text-label-md">Animation Speed</label>
-              <span id="param-speed-val" class="text-mono-sm control-value tabular-nums">1.00×</span>
-            </div>
-            <input id="param-speed" type="range" min="0" max="2.5" step="0.05" value="1" class="range-input" />
-          </div>
-
-          <div class="control-group">
-            <div class="control-label-row">
-              <label for="param-scale" class="text-label-md">Pattern Scale</label>
-              <span id="param-scale-val" class="text-mono-sm control-value tabular-nums">1.00×</span>
-            </div>
-            <input id="param-scale" type="range" min="0.4" max="2.5" step="0.05" value="1" class="range-input" />
-          </div>
-
-          <div class="control-group">
-            <div class="control-label-row">
-              <label for="param-hue" class="text-label-md">Color Shift</label>
-              <span id="param-hue-val" class="text-mono-sm control-value tabular-nums">0°</span>
-            </div>
-            <input id="param-hue" type="range" min="-180" max="180" step="5" value="0" class="range-input" />
-          </div>
-
-          <div class="control-group">
-            <div class="control-label-row">
-              <label for="param-gloss" class="text-label-md">Surface Gloss</label>
-              <span id="param-gloss-val" class="text-mono-sm control-value tabular-nums">35%</span>
-            </div>
-            <input id="param-gloss" type="range" min="0" max="1" step="0.05" value="0.35" class="range-input" />
-          </div>
-        </div>
-
-        <div class="orbit-footer">
-          <div class="orbit-text">
-            <span class="text-label-md">Auto-Orbit Model</span>
-            <span class="text-body-sm orbit-subtext">Gentle turntable spin</span>
-          </div>
-          <button id="orbit-toggle-btn" type="button" role="switch" aria-checked="true" class="orbit-switch">
-            <span id="orbit-toggle-label" class="text-mono-sm">ON</span>
-          </button>
-        </div>
-      </aside>
     </div>
 
     <script type="module" src="./js/main.js"></script>
