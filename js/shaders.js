@@ -6,10 +6,16 @@
 import { flatShadingShader } from './shader/flatShading.js';
 import { gouraudShadingShader } from './shader/gouraudShading.js';
 import { phongShadingShader } from './shader/phongShading.js';
+import { toonShadingShader } from './shader/toonShading.js';
+import { outlineShadingShader } from './shader/outlineShading.js';
+import { normalViewShader } from './shader/normalView.js';
 
 export const SHADERS = [
   flatShadingShader,
   gouraudShadingShader,
   phongShadingShader,
+  toonShadingShader,
+  outlineShadingShader,
+  normalViewShader,
   // Add new shaders here (keep shader.id aligned with its array index).
 ];

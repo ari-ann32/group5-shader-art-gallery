@@ -62,7 +62,7 @@ function syncUI() {
 
   document.title = `${shader.title} — Shader Art Gallery`;
   if (backGalleryLink) backGalleryLink.href = `../index.html?shader=${shader.id}`;
-  if (studyKicker) studyKicker.textContent = `Study 0${shader.id + 1} · ${shader.category}`;
+  if (studyKicker) studyKicker.textContent = `Study ${String(shader.id + 1).padStart(2, '0')} · ${shader.category}`;
   if (detailTitle) detailTitle.textContent = shader.title;
   if (detailSummary) detailSummary.textContent = shader.summary;
   if (compareStudyLink) compareStudyLink.href = `./compare.html?shaderA=${shader.id}&shaderB=${compareTarget}`;

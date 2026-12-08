@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shader Art Gallery — Procedural Studies</title>
+    <title>Shader Art Gallery </title>
     <meta name="description" content="Real-time procedural GLSL shaders mapped onto an interactive 3D model." />
     <meta property="og:title" content="Shader Art Gallery — Procedural Studies" />
     <meta property="og:description" content="Real-time procedural GLSL shaders mapped onto an interactive 3D model." />
@@ -22,9 +22,6 @@
       <header class="gallery-header">
         <div class="header-title-group">
           <h1 class="text-display">Shader Art Gallery</h1>
-          <!--<p class="text-body-md header-subtitle">
-            Real-time procedural GLSL shaders mapped onto an interactive 3D model.
-          </p>-->
         </div>
 
         <div class="header-actions">
@@ -38,7 +35,6 @@
           </div>
 
           <a id="compare-view-link" href="./page/compare.html" class="pill-btn">
-            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">compare</span>
             <span class="text-label-md">Compare View</span>
           </a>
 
@@ -51,9 +47,7 @@
               aria-haspopup="true"
               class="pill-btn"
             >
-              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
               <span class="text-label-md">Parameters</span>
-              <span class="material-symbols-outlined text-label-lg params-chevron" aria-hidden="true">expand_more</span>
             </button>
 
             <aside
@@ -180,11 +174,10 @@
               <h2 id="active-shader-title" class="text-headline-md">Flat Shading</h2>
               <a id="shader-details-link" href="./page/details.html?shader=0" class="placard-link text-label-md">
                 <span>Details</span>
-                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
               </a>
             </div>
             <p id="active-shader-desc" class="text-body-sm placard-desc">
-              Faceted per-polygon lighting · Drag to orbit, scroll to zoom
+             Drag to orbit, scroll to zoom
             </p>
           </div>
 
@@ -194,10 +187,9 @@
               <h2 id="slot-b-title" class="text-headline-md">Phong Shading</h2>
               <a id="slot-b-details-link" href="./page/details.html?shader=2" class="placard-link text-label-md">
                 <span>Details</span>
-                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
               </a>
             </div>
-            <p id="slot-b-desc" class="text-body-sm placard-desc">Per-pixel normal interpolation · Slot B</p>
+            <p id="slot-b-desc" class="text-body-sm placard-desc">Slot B</p>
           </div>
         </div>
 
@@ -205,7 +197,6 @@
         <section aria-label="Selectable shaders" class="dock-section">
           <div class="dock-header">
             <span class="text-label-md dock-label">Select Shader Study</span>
-            <span id="studies-count" class="text-mono-sm dock-label tabular-nums">3 STUDIES</span>
           </div>
           <div id="shader-dock" class="shader-dock"></div>
         </section>
