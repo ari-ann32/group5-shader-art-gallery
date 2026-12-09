@@ -9,6 +9,10 @@ import { phongShadingShader } from './shader/phongShading.js';
 import { toonShadingShader } from './shader/toonShading.js';
 import { outlineShadingShader } from './shader/outlineShading.js';
 import { normalViewShader } from './shader/normalView.js';
+import { fresnelRimShader } from './shader/fresnelRim.js';
+import { hatchingShadingShader } from './shader/hatchingShading.js';
+import { xrayShadingShader } from './shader/xrayShading.js';
+import { kentePatternShader } from './shader/kentePattern.js';
 
 export const SHADERS = [
   flatShadingShader,
@@ -17,5 +21,9 @@ export const SHADERS = [
   toonShadingShader,
   outlineShadingShader,
   normalViewShader,
+  hatchingShadingShader,
+  xrayShadingShader,
+  kentePatternShader,
+  fresnelRimShader,
   // Add new shaders here (keep shader.id aligned with its array index).
 ];
