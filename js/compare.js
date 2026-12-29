@@ -53,7 +53,7 @@ const viewport = createShaderViewport({
 });
 
 hudControls = bindCameraHud(viewport);
-bindParametersPanel(viewport);
+const parameterControls = bindParametersPanel(viewport);
 
 function populateSelect(selectEl) {
   if (!selectEl) return;
@@ -136,6 +136,8 @@ function renderComparisonCards() {
 function syncUI() {
   const itemA = SHADERS[slotAIndex];
   const itemB = SHADERS[slotBIndex];
+  parameterControls?.setToonControlsVisible(itemA.id === 3 || itemB.id === 3);
+  parameterControls?.setOutlineControlsVisible(itemA.id === 4 || itemB.id === 4);
 
   if (selectA) selectA.value = String(slotAIndex);
   if (selectB) selectB.value = String(slotBIndex);

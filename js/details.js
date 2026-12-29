@@ -49,7 +49,7 @@ const viewport = createShaderViewport({
 });
 
 hudControls = bindCameraHud(viewport);
-bindParametersPanel(viewport);
+const parameterControls = bindParametersPanel(viewport);
 
 function getActiveSource() {
   const shader = SHADERS[shaderIndex] || SHADERS[0];
@@ -59,6 +59,8 @@ function getActiveSource() {
 function syncUI() {
   const shader = SHADERS[shaderIndex] || SHADERS[0];
   const compareTarget = shader.id === 2 ? 1 : 2;
+  parameterControls?.setToonControlsVisible(shader.id === 3);
+  parameterControls?.setOutlineControlsVisible(shader.id === 4);
 
   document.title = `${shader.title} — Shader Art Gallery`;
   if (backGalleryLink) backGalleryLink.href = `../index.html?shader=${shader.id}`;

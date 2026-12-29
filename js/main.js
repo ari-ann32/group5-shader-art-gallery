@@ -51,7 +51,7 @@ const viewport = createShaderViewport({
 });
 
 hudControls = bindCameraHud(viewport);
-bindParametersPanel(viewport);
+const parameterControls = bindParametersPanel(viewport);
 
 if (studiesCount) {
   studiesCount.textContent = `${SHADERS.length} STUDIES`;
@@ -103,6 +103,14 @@ const shaderCards = SHADERS.map((shader, idx) => {
 function syncUI() {
   const itemA = SHADERS[slotAIndex];
   const itemB = SHADERS[slotBIndex];
+  const showToonControls = compareMode
+    ? itemA.id === 3 || itemB.id === 3
+    : itemA.id === 3;
+  parameterControls?.setToonControlsVisible(showToonControls);
+  const showOutlineControls = compareMode
+    ? itemA.id === 4 || itemB.id === 4
+    : itemA.id === 4;
+  parameterControls?.setOutlineControlsVisible(showOutlineControls);
 
   if (activeTitle) activeTitle.textContent = itemA.title;
   if (activeDesc) activeDesc.textContent = compareMode ? `${itemA.title} · Slot A` : itemA.desc;

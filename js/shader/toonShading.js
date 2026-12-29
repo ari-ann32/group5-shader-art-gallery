@@ -21,6 +21,9 @@ uniform vec3 u_cameraPos;
 uniform float u_scale;
 uniform float u_hueShift;
 uniform float u_gloss;
+uniform float u_toonBands;
+uniform float u_toonHighlightSize;
+uniform float u_toonEdgeGlow;
 ${LIGHTING_GLSL}
 
 void main() {
@@ -30,13 +33,12 @@ void main() {
   vec3 L = normalize(vec3(cos(lightAngle) * 0.75, 0.85, sin(lightAngle) * 0.65 + 0.35));
 
   float ndotl = max(dot(N, L), 0.0);
-  float bands = clamp(floor(2.0 + u_scale * 2.0), 2.0, 6.0);
-  float cel = floor(ndotl * bands) / bands;
+  float cel = floor(ndotl * u_toonBands) / u_toonBands;
   cel = mix(0.28, 1.0, cel);
 
   vec3 H = normalize(L + V);
-  float spec = step(mix(0.96, 0.82, u_gloss), max(dot(N, H), 0.0));
-  float rim = smoothstep(0.62, 0.72, 1.0 - max(dot(N, V), 0.0)) * 0.25;
+  float spec = step(mix(0.98, 0.80, u_toonHighlightSize), max(dot(N, H), 0.0));
+  float rim = smoothstep(0.62, 0.72, 1.0 - max(dot(N, V), 0.0)) * u_toonEdgeGlow;
 
   vec3 base = clamp(shiftHue(vec3(0.84, 0.32, 0.14), u_hueShift), 0.0, 1.0);
   vec3 col = base * cel + vec3(1.0, 0.96, 0.90) * (spec * (0.35 + u_gloss * 0.65) + rim);

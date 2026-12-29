@@ -21,7 +21,14 @@ uniform vec3 u_cameraPos;
 uniform float u_scale;
 uniform float u_hueShift;
 uniform float u_gloss;
+uniform float u_outlineColor;
 ${LIGHTING_GLSL}
+
+vec3 outlineInk(float hueAngle) {
+  float hue = fract(hueAngle / 6.28318530718);
+  vec3 hueRgb = clamp(abs(mod(hue * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+  return vec3(0.08) + hueRgb * 0.55;
+}
 
 void main() {
   vec3 N = normalize(v_normal);
@@ -35,7 +42,7 @@ void main() {
   vec3 albedo = mix(vec3(0.92, 0.86, 0.78), vec3(0.80, 0.38, 0.20), pulse * 0.35);
   vec3 lit = applyStudioLighting(albedo, N, V, u_gloss, u_hueShift);
 
-  vec3 ink = clamp(shiftHue(vec3(0.10, 0.08, 0.08), u_hueShift), 0.0, 1.0);
+  vec3 ink = outlineInk(u_hueShift + u_outlineColor);
   vec3 col = mix(ink, lit, edgeMask);
   gl_FragColor = vec4(col, 1.0);
 }`,

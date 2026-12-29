@@ -104,6 +104,10 @@ export function createShaderViewport({
       uScale: gl.getUniformLocation(prog, 'u_scale'),
       uHueShift: gl.getUniformLocation(prog, 'u_hueShift'),
       uGloss: gl.getUniformLocation(prog, 'u_gloss'),
+      uToonBands: gl.getUniformLocation(prog, 'u_toonBands'),
+      uToonHighlightSize: gl.getUniformLocation(prog, 'u_toonHighlightSize'),
+      uToonEdgeGlow: gl.getUniformLocation(prog, 'u_toonEdgeGlow'),
+      uOutlineColor: gl.getUniformLocation(prog, 'u_outlineColor'),
       // Add new custom uniform locations here if a shader introduces new uniforms.
     };
     programCache[index] = entry;
@@ -242,6 +246,10 @@ export function createShaderViewport({
     gl.uniform1f(entry.uScale, state.params.scale);
     gl.uniform1f(entry.uHueShift, (state.params.hueDeg * Math.PI) / 180.0);
     gl.uniform1f(entry.uGloss, state.params.gloss);
+    if (entry.uToonBands !== null) gl.uniform1f(entry.uToonBands, state.params.toonBands);
+    if (entry.uToonHighlightSize !== null) gl.uniform1f(entry.uToonHighlightSize, state.params.toonHighlightSize);
+    if (entry.uToonEdgeGlow !== null) gl.uniform1f(entry.uToonEdgeGlow, state.params.toonEdgeGlow);
+    if (entry.uOutlineColor !== null) gl.uniform1f(entry.uOutlineColor, (state.params.outlineColorDeg * Math.PI) / 180.0);
     // Bind any new custom uniforms here.
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);

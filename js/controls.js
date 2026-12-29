@@ -36,6 +36,22 @@ export function bindParametersPanel(viewport) {
   const paramHueVal = document.getElementById('param-hue-val');
   const paramGloss = document.getElementById('param-gloss');
   const paramGlossVal = document.getElementById('param-gloss-val');
+  const paramToonBands = document.getElementById('param-toon-bands');
+  const paramToonBandsVal = document.getElementById('param-toon-bands-val');
+  const paramToonHighlight = document.getElementById('param-toon-highlight');
+  const paramToonHighlightVal = document.getElementById('param-toon-highlight-val');
+  const paramToonEdge = document.getElementById('param-toon-edge');
+  const paramToonEdgeVal = document.getElementById('param-toon-edge-val');
+  const paramOutlineColor = document.getElementById('param-outline-color');
+  const paramOutlineColorVal = document.getElementById('param-outline-color-val');
+  const toonControlGroups = [
+    paramToonBands?.closest('.control-group'),
+    paramToonHighlight?.closest('.control-group'),
+    paramToonEdge?.closest('.control-group'),
+  ];
+  const outlineControlGroups = [
+    paramOutlineColor?.closest('.control-group'),
+  ];
   const paramsResetBtn = document.getElementById('params-reset-btn');
   const orbitToggleBtn = document.getElementById('orbit-toggle-btn');
   const orbitToggleLabel = document.getElementById('orbit-toggle-label');
@@ -52,7 +68,23 @@ export function bindParametersPanel(viewport) {
     if (paramHueVal) paramHueVal.textContent = params.hueDeg + '°';
     if (paramGloss) paramGloss.value = String(params.gloss);
     if (paramGlossVal) paramGlossVal.textContent = Math.round(params.gloss * 100) + '%';
+    if (paramToonBands) paramToonBands.value = String(params.toonBands);
+    if (paramToonBandsVal) paramToonBandsVal.textContent = String(params.toonBands);
+    if (paramToonHighlight) paramToonHighlight.value = String(params.toonHighlightSize);
+    if (paramToonHighlightVal) paramToonHighlightVal.textContent = Math.round(params.toonHighlightSize * 100) + '%';
+    if (paramToonEdge) paramToonEdge.value = String(params.toonEdgeGlow);
+    if (paramToonEdgeVal) paramToonEdgeVal.textContent = Math.round(params.toonEdgeGlow * 100) + '%';
+    if (paramOutlineColor) paramOutlineColor.value = String(params.outlineColorDeg);
+    if (paramOutlineColorVal) paramOutlineColorVal.textContent = params.outlineColorDeg + '°';
     viewport.setParams(params);
+  }
+
+  function setToonControlsVisible(visible) {
+    toonControlGroups.forEach((group) => group?.classList.toggle('hidden', !visible));
+  }
+
+  function setOutlineControlsVisible(visible) {
+    outlineControlGroups.forEach((group) => group?.classList.toggle('hidden', !visible));
   }
 
   paramSpeed?.addEventListener('input', () => {
@@ -72,6 +104,26 @@ export function bindParametersPanel(viewport) {
 
   paramGloss?.addEventListener('input', () => {
     params.gloss = parseFloat(paramGloss.value);
+    syncUI();
+  });
+
+  paramToonBands?.addEventListener('input', () => {
+    params.toonBands = parseInt(paramToonBands.value, 10);
+    syncUI();
+  });
+
+  paramToonHighlight?.addEventListener('input', () => {
+    params.toonHighlightSize = parseFloat(paramToonHighlight.value);
+    syncUI();
+  });
+
+  paramToonEdge?.addEventListener('input', () => {
+    params.toonEdgeGlow = parseFloat(paramToonEdge.value);
+    syncUI();
+  });
+
+  paramOutlineColor?.addEventListener('input', () => {
+    params.outlineColorDeg = parseInt(paramOutlineColor.value, 10);
     syncUI();
   });
 
@@ -117,5 +169,9 @@ export function bindParametersPanel(viewport) {
     });
   }
 
+  setToonControlsVisible(false);
+  setOutlineControlsVisible(false);
   syncUI();
+
+  return { setToonControlsVisible, setOutlineControlsVisible };
 }

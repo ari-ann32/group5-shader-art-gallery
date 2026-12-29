@@ -54,4 +54,8 @@ export const DEFAULT_SHADER_PARAMS = {
   scale: 1.0,
   hueDeg: 0,
   gloss: 0.35,
+  toonBands: 4,
+  toonHighlightSize: 0.35,
+  toonEdgeGlow: 0.25,
+  outlineColorDeg: 0,
 };
