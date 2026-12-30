@@ -32,8 +32,7 @@ ${LIGHTING_GLSL}
 void main() {
   vec4 worldPos = u_model * vec4(a_position, 1.0);
   vec3 worldNormal = (u_model * vec4(a_normal, 0.0)).xyz;
-  vec3 albedo = mix(vec3(0.24, 0.42, 0.06), vec3(0.76, 0.25, 0.05), 0.5 + 0.5 * sin(worldPos.x * 2.5 * u_scale + u_time * 0.6));
-  v_gouraudColor = applyStudioLighting(albedo, worldNormal, u_cameraPos - worldPos.xyz, u_gloss, u_hueShift);
+  v_gouraudColor = applyStudioLighting(PLAIN_COLOR, worldNormal, u_cameraPos - worldPos.xyz, u_gloss, u_hueShift);
   gl_Position = u_projection * u_view * worldPos;
 }`,
   fragment: `precision highp float;
