@@ -20,7 +20,9 @@ void main() {
 }`;
 
 // Shared GLSL lighting helpers (shiftHue, applyStudioLighting) for shader modules.
-export const LIGHTING_GLSL = `vec3 shiftHue(vec3 col, float angleRad) {
+export const LIGHTING_GLSL = `const vec3 PLAIN_COLOR = vec3(0.76, 0.25, 0.05);
+
+vec3 shiftHue(vec3 col, float angleRad) {
   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
   float cosAngle = cos(angleRad);
   return col * cosAngle + cross(k, col) * sin(angleRad) + k * dot(k, col) * (1.0 - cosAngle);
