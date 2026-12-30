@@ -21,6 +21,10 @@ void main() {
 
 // Shared GLSL lighting helpers (shiftHue, applyStudioLighting) for shader modules.
 export const LIGHTING_GLSL = `const vec3 PLAIN_COLOR = vec3(0.76, 0.25, 0.05);
+const float GENERAL_LIGHT = 0.32;
+const float MAIN_LIGHT_STRENGTH = 0.78;
+const float SHININESS = 0.85;
+const float SHINE_SHARPNESS = 64.0;
 
 vec3 shiftHue(vec3 col, float angleRad) {
   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
@@ -38,14 +42,14 @@ vec3 applyStudioLighting(vec3 albedo, vec3 normal, vec3 viewDir, float gloss, fl
   float diff1 = max(dot(N, L1), 0.0);
   float diff2 = max(dot(N, L2), 0.0);
   vec3 H = normalize(L1 + V);
-  float shininess = mix(12.0, 64.0, gloss);
+  float shininess = mix(12.0, SHINE_SHARPNESS, gloss);
   float spec = pow(max(dot(N, H), 0.0), shininess);
   float rim = pow(1.0 - max(dot(N, V), 0.0), 2.8);
 
-  vec3 ambient = albedo * 0.32;
-  vec3 keyLight = albedo * diff1 * 0.78;
+  vec3 ambient = albedo * GENERAL_LIGHT;
+  vec3 keyLight = albedo * diff1 * MAIN_LIGHT_STRENGTH;
   vec3 fillLight = albedo * diff2 * 0.22;
-  vec3 specColor = vec3(1.0, 0.96, 0.92) * spec * (gloss * 0.85);
+  vec3 specColor = vec3(1.0, 0.96, 0.92) * spec * (gloss * SHININESS);
   vec3 rimColor = vec3(0.98, 0.90, 0.84) * rim * (0.15 + gloss * 0.35);
 
   return ambient + keyLight + fillLight + specColor + rimColor;
