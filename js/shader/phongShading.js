@@ -24,7 +24,7 @@ uniform float u_gloss;
 ${LIGHTING_GLSL}
 
 void main() {
-  vec3 col = applyStudioLighting(PLAIN_COLOR, v_normal, u_cameraPos - v_worldPos, u_gloss, u_hueShift);
+  vec3 col = applyStudioLighting(plainColor(v_worldPos.y, u_scale, u_time), v_normal, u_cameraPos - v_worldPos, u_gloss, u_hueShift);
   gl_FragColor = vec4(col, 1.0);
 }`,
 };

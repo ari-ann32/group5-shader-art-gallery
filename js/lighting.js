@@ -26,6 +26,12 @@ const float MAIN_LIGHT_STRENGTH = 0.78;
 const float SHININESS = 0.85;
 const float SHINE_SHARPNESS = 64.0;
 
+// Same colour for Flat, Gouraud and Phong, with soft bands that move.
+vec3 plainColor(float height, float scale, float time) {
+  float band = 0.5 + 0.5 * sin(height * 8.0 * scale + time * 1.5);
+  return PLAIN_COLOR * mix(0.8, 1.15, band);
+}
+
 vec3 shiftHue(vec3 col, float angleRad) {
   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
   float cosAngle = cos(angleRad);
@@ -64,4 +70,7 @@ export const DEFAULT_SHADER_PARAMS = {
   toonHighlightSize: 0.35,
   toonEdgeGlow: 0.25,
   outlineColorDeg: 0,
+  rimWidth: 0.7,
+  rimStrength: 1.0,
+  rimColorDeg: 0,
 };
