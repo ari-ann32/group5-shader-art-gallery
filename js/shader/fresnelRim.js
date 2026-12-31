@@ -21,6 +21,9 @@ uniform vec3 u_cameraPos;
 uniform float u_scale;
 uniform float u_hueShift;
 uniform float u_gloss;
+uniform float u_rimWidth;
+uniform float u_rimStrength;
+uniform float u_rimColor;
 ${LIGHTING_GLSL}
 
 void main() {
@@ -28,15 +31,15 @@ void main() {
   vec3 V = normalize(u_cameraPos - v_worldPos);
 
   float fresnelBase = 1.0 - max(dot(N, V), 0.0);
-  float power = mix(1.6, 4.5, clamp((u_scale - 0.4) / 2.1, 0.0, 1.0));
+  float power = mix(4.5, 1.6, u_rimWidth);
   float rim = pow(fresnelBase, power);
   float wave = 0.85 + 0.15 * sin(u_time * 1.5 + v_worldPos.y * 3.0 * u_scale);
 
   vec3 coreAlbedo = vec3(0.12, 0.14, 0.22);
   vec3 coreLit = applyStudioLighting(coreAlbedo, N, V, u_gloss * 0.4, u_hueShift);
-  vec3 rimColor = clamp(shiftHue(vec3(0.98, 0.48, 0.18), u_hueShift), 0.0, 1.0);
+  vec3 rimColor = clamp(shiftHue(vec3(0.98, 0.48, 0.18), u_hueShift + u_rimColor), 0.0, 1.0);
 
-  vec3 col = coreLit + rimColor * rim * wave * (0.75 + u_gloss * 1.15);
+  vec3 col = coreLit + rimColor * rim * u_rimStrength * wave * (0.75 + u_gloss * 1.15);
   gl_FragColor = vec4(col, 1.0);
 }`,
 };

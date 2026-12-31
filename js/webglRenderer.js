@@ -108,6 +108,9 @@ export function createShaderViewport({
       uToonHighlightSize: gl.getUniformLocation(prog, 'u_toonHighlightSize'),
       uToonEdgeGlow: gl.getUniformLocation(prog, 'u_toonEdgeGlow'),
       uOutlineColor: gl.getUniformLocation(prog, 'u_outlineColor'),
+      uRimWidth: gl.getUniformLocation(prog, 'u_rimWidth'),
+      uRimStrength: gl.getUniformLocation(prog, 'u_rimStrength'),
+      uRimColor: gl.getUniformLocation(prog, 'u_rimColor'),
       // Add new custom uniform locations here if a shader introduces new uniforms.
     };
     programCache[index] = entry;
@@ -250,6 +253,9 @@ export function createShaderViewport({
     if (entry.uToonHighlightSize !== null) gl.uniform1f(entry.uToonHighlightSize, state.params.toonHighlightSize);
     if (entry.uToonEdgeGlow !== null) gl.uniform1f(entry.uToonEdgeGlow, state.params.toonEdgeGlow);
     if (entry.uOutlineColor !== null) gl.uniform1f(entry.uOutlineColor, (state.params.outlineColorDeg * Math.PI) / 180.0);
+    if (entry.uRimWidth !== null) gl.uniform1f(entry.uRimWidth, state.params.rimWidth);
+    if (entry.uRimStrength !== null) gl.uniform1f(entry.uRimStrength, state.params.rimStrength);
+    if (entry.uRimColor !== null) gl.uniform1f(entry.uRimColor, (state.params.rimColorDeg * Math.PI) / 180.0);
     // Bind any new custom uniforms here.
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);

@@ -76,6 +76,7 @@ export function bindParametersPanel(viewport) {
     if (paramToonEdgeVal) paramToonEdgeVal.textContent = Math.round(params.toonEdgeGlow * 100) + '%';
     if (paramOutlineColor) paramOutlineColor.value = String(params.outlineColorDeg);
     if (paramOutlineColorVal) paramOutlineColorVal.textContent = params.outlineColorDeg + '°';
+    syncRim();
     viewport.setParams(params);
   }
 
@@ -170,8 +171,38 @@ export function bindParametersPanel(viewport) {
   }
 
   setToonControlsVisible(false);
+  const percent = (v) => Math.round(v * 100) + '%';
+  function rimSliders() {
+    return [
+      ['param-rim-width', 'rimWidth', percent],
+      ['param-rim-strength', 'rimStrength', percent],
+      ['param-rim-color', 'rimColorDeg', (v) => v + '°'],
+    ];
+  }
+  function syncRim() {
+    rimSliders().forEach(([id, key, format]) => {
+      const input = document.getElementById(id);
+      const label = document.getElementById(id + '-val');
+      if (input) input.value = String(params[key]);
+      if (label) label.textContent = format(params[key]);
+    });
+  }
+  function setRimControlsVisible(visible) {
+    rimSliders().forEach(([id]) => {
+      document.getElementById(id)?.closest('.control-group')?.classList.toggle('hidden', !visible);
+    });
+  }
+  rimSliders().forEach(([id, key]) => {
+    const input = document.getElementById(id);
+    input?.addEventListener('input', () => {
+      params[key] = parseFloat(input.value);
+      syncUI();
+    });
+  });
+
+  setRimControlsVisible(false);
   setOutlineControlsVisible(false);
   syncUI();
 
-  return { setToonControlsVisible, setOutlineControlsVisible };
+  return { setToonControlsVisible, setOutlineControlsVisible, setRimControlsVisible };
 }
