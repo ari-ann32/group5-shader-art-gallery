@@ -26,7 +26,7 @@ ${LIGHTING_GLSL}
 
 void main() {
   vec3 faceNormal = normalize(cross(dFdx(v_worldPos), dFdy(v_worldPos)));
-  vec3 col = applyStudioLighting(plainColor(v_worldPos.y, u_scale, u_time), faceNormal, u_cameraPos - v_worldPos, u_gloss, u_hueShift);
+  vec3 col = applyStudioLighting(PLAIN_COLOR, faceNormal, vec3(0.0, 0.0, 1.0), u_gloss, u_hueShift);
   gl_FragColor = vec4(col, 1.0);
 }`,
 };
