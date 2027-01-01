@@ -268,13 +268,11 @@ let lastTime = performance.now();
 let smoothMs = 0;
 
 window.setBenchRes = (width, height) => {
-  if (typeof renderer !== 'undefined' && renderer) {
-    renderer.setSize(width, height, false);
-  }
-  if (typeof camera !== 'undefined' && camera) {
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  }
+  canvas.width = width;
+  canvas.height = height;
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  gl.viewport(0, 0, width, height);
 };
 function updatePerfHUD() {
   if (!hudMs || !hudFps) return;
