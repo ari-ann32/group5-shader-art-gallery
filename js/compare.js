@@ -139,6 +139,7 @@ function syncUI() {
   parameterControls?.setToonControlsVisible(itemA.id === 3 || itemB.id === 3);
   parameterControls?.setOutlineControlsVisible(itemA.id === 4 || itemB.id === 4);
   parameterControls?.setRimControlsVisible(itemA.id === 9 || itemB.id === 9);
+  parameterControls?.setXrayControlsVisible(itemA.id === 7 || itemB.id === 7);
 
   if (selectA) selectA.value = String(slotAIndex);
   if (selectB) selectB.value = String(slotBIndex);

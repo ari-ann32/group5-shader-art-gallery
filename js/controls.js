@@ -77,6 +77,7 @@ export function bindParametersPanel(viewport) {
     if (paramOutlineColor) paramOutlineColor.value = String(params.outlineColorDeg);
     if (paramOutlineColorVal) paramOutlineColorVal.textContent = params.outlineColorDeg + '°';
     syncRim();
+    syncXray();
     viewport.setParams(params);
   }
 
@@ -200,9 +201,32 @@ export function bindParametersPanel(viewport) {
     });
   });
 
+  function syncXray() {
+    const see = document.getElementById('param-xray-see');
+    const tint = document.getElementById('param-xray-tint');
+    if (see) see.value = String(params.xraySeeThrough);
+    if (tint) tint.value = String(params.xrayTintDeg);
+    const seeVal = document.getElementById('param-xray-see-val');
+    const tintVal = document.getElementById('param-xray-tint-val');
+    if (seeVal) seeVal.textContent = Math.round(params.xraySeeThrough * 100) + '%';
+    if (tintVal) tintVal.textContent = params.xrayTintDeg + '\u00b0';
+  }
+  function setXrayControlsVisible(visible) {
+    ['param-xray-see', 'param-xray-tint'].forEach((id) => {
+      document.getElementById(id)?.closest('.control-group')?.classList.toggle('hidden', !visible);
+    });
+  }
+  [['param-xray-see', 'xraySeeThrough'], ['param-xray-tint', 'xrayTintDeg']].forEach(([id, key]) => {
+    const input = document.getElementById(id);
+    input?.addEventListener('input', () => {
+      params[key] = parseFloat(input.value);
+      syncUI();
+    });
+  });
+
   setRimControlsVisible(false);
   setOutlineControlsVisible(false);
   syncUI();
 
-  return { setToonControlsVisible, setOutlineControlsVisible, setRimControlsVisible };
+  return { setToonControlsVisible, setOutlineControlsVisible, setRimControlsVisible, setXrayControlsVisible };
 }

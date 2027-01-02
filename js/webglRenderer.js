@@ -111,6 +111,8 @@ export function createShaderViewport({
       uRimWidth: gl.getUniformLocation(prog, 'u_rimWidth'),
       uRimStrength: gl.getUniformLocation(prog, 'u_rimStrength'),
       uRimColor: gl.getUniformLocation(prog, 'u_rimColor'),
+      uXraySeeThrough: gl.getUniformLocation(prog, 'u_xraySeeThrough'),
+      uXrayTint: gl.getUniformLocation(prog, 'u_xrayTint'),
       // Add new custom uniform locations here if a shader introduces new uniforms.
     };
     programCache[index] = entry;
@@ -256,6 +258,19 @@ export function createShaderViewport({
     if (entry.uRimWidth !== null) gl.uniform1f(entry.uRimWidth, state.params.rimWidth);
     if (entry.uRimStrength !== null) gl.uniform1f(entry.uRimStrength, state.params.rimStrength);
     if (entry.uRimColor !== null) gl.uniform1f(entry.uRimColor, (state.params.rimColorDeg * Math.PI) / 180.0);
+    // X-ray draws every layer and blends them, so the inside shows through.
+    if (entry.uXraySeeThrough !== null) {
+      gl.uniform1f(entry.uXraySeeThrough, state.params.xraySeeThrough);
+      gl.uniform1f(entry.uXrayTint, (state.params.xrayTintDeg * Math.PI) / 180.0);
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.CULL_FACE);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+    } else {
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.CULL_FACE);
+      gl.disable(gl.BLEND);
+    }
     // Bind any new custom uniforms here.
 
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);

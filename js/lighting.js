@@ -73,4 +73,6 @@ export const DEFAULT_SHADER_PARAMS = {
   rimWidth: 0.7,
   rimStrength: 1.0,
   rimColorDeg: 0,
+  xraySeeThrough: 0.6,
+  xrayTintDeg: 0,
 };

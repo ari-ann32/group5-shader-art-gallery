@@ -62,6 +62,7 @@ function syncUI() {
   parameterControls?.setToonControlsVisible(shader.id === 3);
   parameterControls?.setOutlineControlsVisible(shader.id === 4);
   parameterControls?.setRimControlsVisible(shader.id === 9);
+  parameterControls?.setXrayControlsVisible(shader.id === 7);
 
   document.title = `${shader.title} — Shader Art Gallery`;
   if (backGalleryLink) backGalleryLink.href = `../index.html?shader=${shader.id}`;

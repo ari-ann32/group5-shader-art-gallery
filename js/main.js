@@ -112,6 +112,7 @@ function syncUI() {
     : itemA.id === 4;
   parameterControls?.setOutlineControlsVisible(showOutlineControls);
   parameterControls?.setRimControlsVisible(itemA.id === 9 || (compareMode && itemB.id === 9));
+  parameterControls?.setXrayControlsVisible(itemA.id === 7 || (compareMode && itemB.id === 7));
 
   if (activeTitle) activeTitle.textContent = itemA.title;
   if (activeDesc) activeDesc.textContent = compareMode ? `${itemA.title} · Slot A` : itemA.desc;
